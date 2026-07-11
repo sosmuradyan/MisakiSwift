@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import MisakiSwift
 
@@ -9,6 +10,23 @@ let texts: [(originalText: String, britishPhonetization: String, americanPhoneit
    "“tə ʤˈAmz mˈɔːtɪmə, ˌɛmˌɑːsˌiːˈɛs, fɹɒm hɪz fɹˈɛndz ɒv ðə sˌiːsˌiːˈAʧ,” wɒz ɪnɡɹˈAvd əpˈɒn ɪt, wɪð ðə dˈAt “ˌAtˈiːn ˈAti fˈɔː.”",
    "“tə ʤˈAmz mˈɔɹTəməɹ, ˌɛmˌɑɹsˌiˈɛs, fɹʌm hɪz fɹˈɛndz ʌv ðə sˌisˌiˈAʧ,” wʌz ɪnɡɹˈAvd əpˈɑn ɪt, wɪð ðə dˈAt “ˌAtˈin ˈATi fˈɔɹ.”")
 ]
+
+@Test func testPackageResources_areAvailableAtRuntime() {
+  let resources = [
+    ("gb_bart", "safetensors"),
+    ("gb_bart_config", "json"),
+    ("gb_gold", "json"),
+    ("gb_silver", "json"),
+    ("us_bart", "safetensors"),
+    ("us_bart_config", "json"),
+    ("us_gold", "json"),
+    ("us_silver", "json")
+  ]
+
+  for (name, fileExtension) in resources {
+    #expect(Bundle.module.misakiResourceURL(forResource: name, withExtension: fileExtension) != nil)
+  }
+}
 
 @Test func testStrings_BritishPhonetization() async throws {
   let englishG2P = EnglishG2P(british: true)
